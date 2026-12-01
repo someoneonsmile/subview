@@ -253,12 +253,12 @@ mod tests {
 
     #[test]
     fn horizontal_default_width_is_half_screen() {
-        // 1920x1080、默认 2 行：宽 = 屏幕宽一半（960px）、高 84px、水平居中、底部留 60px。
+        // 1920x1080、默认 2 行：宽 = 屏幕宽一半（960px）、高 124px、水平居中、底部留 60px。
         let g = geometry(&["subview"], 1920, 1080);
         assert_eq!(g.width, 960);
-        assert_eq!(g.height, 84);
+        assert_eq!(g.height, 124);
         assert_eq!(g.x, 480);
-        assert_eq!(g.y, 936);
+        assert_eq!(g.y, 896);
     }
 
     #[test]
@@ -273,9 +273,9 @@ mod tests {
         // 横版：--size 是宽度，高度仍由 --lines 自动算。
         let g = geometry(&["subview", "--size", "600"], 1920, 1080);
         assert_eq!(g.width, 600);
-        assert_eq!(g.height, 84);
+        assert_eq!(g.height, 124);
         assert_eq!(g.x, 660);
-        assert_eq!(g.y, 936);
+        assert_eq!(g.y, 896);
     }
 
     #[test]
@@ -289,12 +289,12 @@ mod tests {
     #[test]
     fn vertical_defaults_use_lines_for_width() {
         let g = geometry(&["subview", "--vertical"], 1920, 1080);
-        // 2 列 × 32px + 左右内边距 16px。
-        assert_eq!(g.width, 96);
+        // 2 列 × 52px + 左右内边距 16px。
+        assert_eq!(g.width, 136);
         // 默认高度为屏幕高的一半。
         assert_eq!(g.height, 540);
         // 默认 start：竖版贴右，垂直居中。
-        assert_eq!(g.x, 1764);
+        assert_eq!(g.x, 1724);
         assert_eq!(g.y, 270);
     }
 
@@ -302,9 +302,9 @@ mod tests {
     fn vertical_size_sets_window_height_only() {
         // 竖版：--size 是高度，宽度仍由 --lines 自动算。
         let g = geometry(&["subview", "--vertical", "--size", "800"], 1920, 1080);
-        assert_eq!(g.width, 96);
+        assert_eq!(g.width, 136);
         assert_eq!(g.height, 800);
-        assert_eq!(g.x, 1764);
+        assert_eq!(g.x, 1724);
         assert_eq!(g.y, 140);
     }
 
@@ -312,7 +312,7 @@ mod tests {
     fn vertical_size_is_clamped() {
         // 高度下限能放下一个字框。
         let g = geometry(&["subview", "--vertical", "--size", "10"], 1920, 1080);
-        assert_eq!(g.height, 52);
+        assert_eq!(g.height, 72);
         let g = geometry(&["subview", "--vertical", "--size", "5000"], 1920, 1080);
         assert_eq!(g.height, 1080);
         assert_eq!(g.y, 0);

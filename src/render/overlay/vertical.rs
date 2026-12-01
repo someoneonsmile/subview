@@ -234,8 +234,8 @@ mod tests {
 
     #[test]
     fn vertical_columns_hug_right_when_not_full() {
-        assert_eq!(vertical_block_start_x(96, 1, LINE_HEIGHT), 48.0);
-        assert_eq!(vertical_block_start_x(96, 2, LINE_HEIGHT), 16.0);
+        assert_eq!(vertical_block_start_x(136, 1, LINE_HEIGHT), 68.0);
+        assert_eq!(vertical_block_start_x(136, 2, LINE_HEIGHT), 16.0);
     }
 
     #[test]

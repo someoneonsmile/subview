@@ -34,9 +34,9 @@ use crate::signal;
 use crate::state::CaptionState;
 
 /// 字号（像素）。
-const FONT_SIZE: f32 = 24.0;
+const FONT_SIZE: f32 = 40.0;
 /// 行高（像素）。
-const LINE_HEIGHT: f32 = 32.0;
+const LINE_HEIGHT: f32 = 52.0;
 /// 水平内边距（像素）。
 const PADDING_X: f32 = 16.0;
 /// 垂直内边距（像素）。
